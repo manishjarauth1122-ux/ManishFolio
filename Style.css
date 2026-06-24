@@ -1,0 +1,260 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+
+/* Hide the checkbox toggle */
+#check {
+  display: none;
+}
+
+/* ── Main wrapper ── */
+.main_box {
+  background: url("photo.jpg");
+  position:fixed;
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  overflow: hidden;
+  
+
+}
+
+/* ── Hamburger button ── */
+.btn_one {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  z-index: 10;
+}
+
+.btn_one label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
+}
+
+.btn_one label:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.btn_one label i {
+  font-size: 30px;
+  color: white;
+}
+
+/* ── Sidebar panel ── */
+.sidebar_menu {
+  position: fixed;
+  top: 0;
+  left: -350px;              /* hidden by default */
+  width: 260px;
+  height: 100%;
+  background: #121212;
+  box-shadow: 4px 0 24px rgba(186, 227, 225, 0.152);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1.5rem;
+  transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1); /* smooth slide */
+
+}
+
+/* Slide in when checkbox is checked */
+#check:checked ~ .sidebar_menu {
+  left: 0;
+}
+
+/* ── Dark overlay behind sidebar ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+  z-index: 15;
+  transition: background 0.35s;
+}
+
+#check:checked ~ .overlay {
+  background: rgba(0, 0, 0, 0.4);
+  pointer-events: all;
+  cursor: pointer;
+}
+
+/* ── Logo ── */
+.logo {
+  padding: 1.4rem 1.2rem 0.9rem;
+  border-bottom: 0.5px solid white;
+  box-shadow : 4px solid yellowgreen;
+}
+
+.logo a {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+   box-shadow : 4px solid rgb(28, 240, 219);
+}
+
+/* ── Close (×) button ── */
+.btn_two {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+}
+
+.btn_two label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  background: #f4f4f4;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn_two label:hover {
+  background: #ffe0e0;
+  transform: rotate(90deg);   /* spin on hover */
+}
+
+.btn_two label i {
+  font-size: 17px;
+  color: #888;
+}
+
+/* ── Nav menu ── */
+.menu {
+  flex: 1;
+  padding: 0.8rem 0;
+}
+
+.menu ul {
+  list-style: none;
+}
+
+.menu ul li {
+  position: relative;
+}
+
+/* Red left-edge accent bar */
+.menu ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-60%) scaleY(0);
+  width: 3px;
+  height: 60%;
+  
+  border-radius: 0 3px 3px 0;
+  transition: transform 0.2s ease;
+}
+
+.menu ul li:hover::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.menu ul li a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 20px 0 20px;
+  color:white;
+  font-size: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, padding-left 0.2s;
+  box-shadow:0px 1px 0px  rgba(8, 209, 176, 0.851);
+}
+
+.menu ul li a {
+  display: flex;
+  flex-direction: row;    /* ← icon aur text ek line mein */
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, padding-left 0.2s;
+}
+
+.menu ul li a i {
+  font-size: 18px;
+  color: #aaa;
+  width: 22px;
+  min-width: 22px;        /* ← icon squeeze nahi hoga */
+  text-align: center;
+  flex-shrink: 0;         /* ← icon fixed rahega */
+  transition: color 0.2s;
+}
+
+
+/* Hover: highlight + indent */
+.menu ul li:hover a {
+  background: #fdf0f2;
+  color: #e94560;
+  padding-left: 20px;
+  
+}
+
+.menu ul li:hover a i {
+  color: #e94560;
+}
+
+/* ── Social icons ── */
+.social_media {
+  padding: 1rem 1.2rem 0;
+  border-top: 0.5px solid #ececec;
+}
+
+.social_media ul {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+}
+
+.social_media ul a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: white;
+  color: #666;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.social_media ul a:hover {
+  transform: translateY(-3px);     /* lift on hover */
+}
+
+/* Brand colours on hover */
+.social_media ul a:nth-child(1):hover { background: #1877f2; color: #fff; }
+.social_media ul a:nth-child(2):hover { background: #1da1f2; color: #fff; }
+.social_media ul a:nth-child(3):hover { background: #e1306c; color: #fff; }
+.social_media ul a:nth-child(4):hover { background: #ff0000; color: #fff; }
